@@ -29,10 +29,12 @@ export const BUSINESS = {
 		mapLink: "https://maps.google.com/?q=10027+Harmon+Rd+Suite+127+Fort+Worth+TX+76177",
 	},
 	hours: {
-		display: "Tue–Thu: 5:30 AM · Mon–Thu: 6:00–8:00 PM",
+		display: "Tue–Thu: 5:30 AM · Mon & Wed: 5–8 PM · Tue & Thu: 6–8 PM",
 		closedDisplay: "Closed Friday – Sunday",
-		// Three training blocks: morning boxing (Tue–Thu), the Tuesday-only
-		// Zumba add-on right after it, and evening boxing (Mon–Thu). See
+		// Training blocks: morning boxing (Tue–Thu), the Tuesday-only
+		// Zumba add-on right after it, and evening boxing. Monday/Wednesday
+		// evenings open at 17:00 for Little Rumblers Boxing (ages 9 & under,
+		// 5:00 PM); Tuesday/Thursday evenings open at 18:00. See
 		// openingHoursSpecification in localBusinessSchema.js.
 		blocks: [
 			{
@@ -46,7 +48,12 @@ export const BUSINESS = {
 				closes: "07:30",
 			},
 			{
-				days: ["Monday", "Tuesday", "Wednesday", "Thursday"],
+				days: ["Monday", "Wednesday"],
+				opens: "17:00",
+				closes: "20:00",
+			},
+			{
+				days: ["Tuesday", "Thursday"],
 				opens: "18:00",
 				closes: "20:00",
 			},

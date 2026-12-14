@@ -1,0 +1,170 @@
+---
+// LITTLE RUMBLERS BOXING — /services/little-rumblers-boxing/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/programs/little-rumblers.jpg";
+import introImage from "@assets/images/gallery/gallery-21.jpg";
+import whyImageOne from "@assets/images/gallery/gallery-14.jpg";
+import whyImageTwo from "@assets/images/gallery/gallery-22.jpg";
+import processBefore from "@assets/images/gallery/gallery-2.jpg";
+import processAfter from "@assets/images/gallery/gallery-19.jpg";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Little Rumblers Boxing in Fort Worth, TX | Ages 9 & Under",
+		seoDescription:
+			"Little Rumblers Boxing — a coached boxing class for boys and girls ages 9 & under in north Fort Worth, TX. Monday & Wednesday at 5:00 PM.",
+	},
+	banner: {
+		title: "Little Rumblers Boxing",
+		description:
+			"A coached boxing class built just for boys and girls ages 9 & under — Monday & Wednesday at 5:00 PM.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Little Rumblers Boxing",
+		titleSuffix: " in Fort Worth, TX",
+		intro: [
+			"Little Rumblers is our boxing class built specifically for our youngest members — boys and girls ages 9 and under. It's not a scaled-down version of the teen or adult class; it's its own class, paced and structured around what actually works for little kids: short drills, lots of movement, and a coach who keeps things fun while still teaching real fundamentals.",
+			"Stance, guard, footwork, and simple combinations are introduced through games and repetition instead of long lectures, so kids stay engaged while they're building real skills — and real confidence.",
+		],
+		emphasis:
+			"A coached class built just for ages 9 & under — Monday & Wednesday at 5:00 PM.",
+		listIntro: "What Little Rumblers builds:",
+		listItems: [
+			{
+				label: "Fundamentals",
+				description: "Stance, guard, footwork, and simple combinations taught at a pace built for young kids.",
+			},
+			{
+				label: "Listening & Focus",
+				description: "Following instruction, taking turns, and staying on task in a group setting.",
+			},
+			{
+				label: "Confidence",
+				description: "Small wins — a cleaner jab, a better stance — that kids notice and feel proud of.",
+			},
+			{
+				label: "A Fun Introduction",
+				description: "The first real taste of boxing, kept energetic and age-appropriate so kids want to come back.",
+			},
+		],
+		image: introImage,
+		imageAlt: "Young members of Little Rumblers Boxing training at First Rule Boxing Club in Fort Worth, TX",
+	},
+	whyChoose: {
+		title: "Why Parents Choose Little Rumblers",
+		introPara:
+			"This isn't a daycare with gloves. It's a real class, coached for a real age group, in a gym that treats its youngest members like they belong here.",
+		reasons: [
+			{
+				heading: "Built For Ages 9 & Under",
+				description: "Pace, drills, and contact level are built specifically for young kids — not borrowed from an older class.",
+			},
+			{
+				heading: "Short, Structured Drills",
+				description: "Class moves in short bursts to match young attention spans, while still covering real fundamentals.",
+			},
+			{
+				heading: "A Coach Who Knows Them",
+				description: "Same coach, every class — kids get consistent instruction from someone who knows their name.",
+			},
+			{
+				heading: "Family-Oriented Gym",
+				description: "Parents are welcome to watch from the gym floor every class.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "A coach working one-on-one with a young member at First Rule Boxing Club",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "A coach training a young member of Little Rumblers Boxing at First Rule Boxing Club",
+	},
+	process: {
+		title: "Getting Your Little Rumbler Started",
+		paragraph:
+			"Most parents start with a quick call or message to confirm their kid's age fits the class, then bring them to a Monday or Wednesday session to try it out.",
+		headingThree: "What to expect",
+		bullets: [
+			{
+				label: "Reach out first",
+				description: "Call or message us with your child's age — Little Rumblers is built for ages 9 and under.",
+			},
+			{
+				label: "Try a class",
+				description: "Bring your kid to a Monday or Wednesday 5:00 PM class to see how they take to it.",
+			},
+			{
+				label: "Build a routine",
+				description: "Most Little Rumblers settle into both weekly classes once they're comfortable.",
+			},
+			{
+				label: "Stay involved",
+				description: "Parents can watch from the gym floor and check in with the coach anytime.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Boxing gloves and training equipment",
+		imageTwo: processAfter,
+		imageTwoAlt: "A coach high-fiving a young member at First Rule Boxing Club",
+	},
+	faq: {
+		title: "Little Rumblers Boxing FAQs",
+		questions: [
+			{
+				question: "What age is Little Rumblers Boxing for?",
+				answer:
+					"Little Rumblers is built for boys and girls ages 9 and under. If your child is older, our Youth Boxing Classes are the better fit — call or text us if you're not sure which one works.",
+			},
+			{
+				question: "When does Little Rumblers meet?",
+				answer:
+					"Monday and Wednesday at 5:00 PM. Schedule may shift from week to week — call or text us to confirm before your first class.",
+			},
+			{
+				question: "Is there contact or sparring?",
+				answer:
+					"No. Little Rumblers focuses on fundamentals, coordination, and fun — not contact work.",
+			},
+			{
+				question: "Can parents watch class?",
+				answer:
+					"Yes. Parents are welcome to watch from the gym floor every class.",
+			},
+			{
+				question: "What should my kid wear or bring?",
+				answer:
+					"Comfortable athletic clothes and closed-toe shoes. We can point you toward youth-sized gloves and wraps if needed — just ask when you call.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Little Rumblers Boxing",
+	description: service.meta.seoDescription,
+	slug: "little-rumblers-boxing",
+	serviceType: "Youth boxing classes for ages 9 and under",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Little Rumblers Boxing", url: "/services/little-rumblers-boxing/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

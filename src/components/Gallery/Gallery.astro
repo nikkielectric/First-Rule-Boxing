@@ -29,53 +29,43 @@ import gallery21 from "@assets/images/gallery/gallery-21.jpg";
 import gallery22 from "@assets/images/gallery/gallery-22.jpg";
 import gallery23 from "@assets/images/gallery/gallery-23.jpg";
 
-type GalleryCategory = {
-	key: string;
-	label: string;
-	images: { src: ImageMetadata; alt: string }[];
-};
+type GalleryCategory = { key: string; label: string };
+type GalleryImage = { src: ImageMetadata; alt: string; category: string };
 
-const galleries: GalleryCategory[] = [
-	{
-		key: "the-gym",
-		label: "The Gym",
-		images: [
-			{ src: gallery1, alt: "First Rule Boxing Club training floor in Fort Worth, TX" },
-			{ src: gallery2, alt: "Members hitting the bags at First Rule Boxing Club" },
-			{ src: gallery3, alt: "Members training on the heavy bags at First Rule Boxing Club" },
-				{ src: gallery9, alt: "First Rule Boxing Club promotional graphic — heavy bags on the training floor" },
-			{ src: gallery23, alt: "Heavy bags and double-end bags on the training floor at First Rule Boxing Club" },
-		],
-	},
-	{
-		key: "training",
-		label: "Group Training",
-		images: [
-			{ src: gallery13, alt: "A member using resistance bands for upper-body training at First Rule Boxing Club" },
-			{ src: gallery4, alt: "Members shadowboxing and working the bags at First Rule Boxing Club" },
-			{ src: gallery5, alt: "Coach training a member with a medicine ball at First Rule Boxing Club" },
-			{ src: gallery10, alt: "Members working the heavy bags during a group class at First Rule Boxing Club" },
-			{ src: gallery11, alt: "A member drilling on the double-end bag at First Rule Boxing Club" },
-			{ src: gallery15, alt: "A member on the agility ladder during adult boxing class at First Rule Boxing Club" },
-			{ src: gallery16, alt: "Coach leading an adult boxing class on the heavy bags at First Rule Boxing Club" },
-			{ src: gallery17, alt: "Members working the heavy bags during adult boxing class at First Rule Boxing Club" },
-			{ src: gallery18, alt: "A full adult boxing class in session at First Rule Boxing Club" },
-		],
-	},
-	{
-		key: "youth-family",
-		label: "Youth & Family",
-		images: [
-			{ src: gallery7, alt: "Youth boxing class training on the heavy bags at First Rule Boxing Club" },
-				{ src: gallery8, alt: "A young member training on the heavy bag at First Rule Boxing Club" },
-			{ src: gallery12, alt: "Youth members training with dumbbells at First Rule Boxing Club" },
-			{ src: gallery14, alt: "A coach working one-on-one with a young member at First Rule Boxing Club" },
-			{ src: gallery19, alt: "A coach high-fiving a young member during youth boxing class at First Rule Boxing Club" },
-			{ src: gallery20, alt: "Young members on the agility ladder during youth boxing class at First Rule Boxing Club" },
-			{ src: gallery21, alt: "Young members training on the heavy bags at First Rule Boxing Club" },
-			{ src: gallery22, alt: "A coach training young members of all ages at First Rule Boxing Club" },
-		],
-	},
+// Filter button definitions — order controls button order.
+const categories: GalleryCategory[] = [
+	{ key: "the-gym", label: "The Gym" },
+	{ key: "training", label: "Group Training" },
+	{ key: "youth-family", label: "Youth & Family" },
+];
+
+// One flat list so every photo lives in a single grid — filtering just
+// shows/hides individual photos instead of stacking separate per-category
+// grids (which left stray partial rows wherever a category's count didn't
+// divide evenly into a row).
+const images: GalleryImage[] = [
+	{ src: gallery1, alt: "First Rule Boxing Club training floor in Fort Worth, TX", category: "the-gym" },
+	{ src: gallery2, alt: "Members hitting the bags at First Rule Boxing Club", category: "the-gym" },
+	{ src: gallery3, alt: "Members training on the heavy bags at First Rule Boxing Club", category: "the-gym" },
+	{ src: gallery9, alt: "First Rule Boxing Club promotional graphic — heavy bags on the training floor", category: "the-gym" },
+	{ src: gallery23, alt: "Heavy bags and double-end bags on the training floor at First Rule Boxing Club", category: "the-gym" },
+	{ src: gallery13, alt: "A member using resistance bands for upper-body training at First Rule Boxing Club", category: "training" },
+	{ src: gallery4, alt: "Members shadowboxing and working the bags at First Rule Boxing Club", category: "training" },
+	{ src: gallery5, alt: "Coach training a member with a medicine ball at First Rule Boxing Club", category: "training" },
+	{ src: gallery10, alt: "Members working the heavy bags during a group class at First Rule Boxing Club", category: "training" },
+	{ src: gallery11, alt: "A member drilling on the double-end bag at First Rule Boxing Club", category: "training" },
+	{ src: gallery15, alt: "A member on the agility ladder during adult boxing class at First Rule Boxing Club", category: "training" },
+	{ src: gallery16, alt: "Coach leading an adult boxing class on the heavy bags at First Rule Boxing Club", category: "training" },
+	{ src: gallery17, alt: "Members working the heavy bags during adult boxing class at First Rule Boxing Club", category: "training" },
+	{ src: gallery18, alt: "A full adult boxing class in session at First Rule Boxing Club", category: "training" },
+	{ src: gallery7, alt: "Youth boxing class training on the heavy bags at First Rule Boxing Club", category: "youth-family" },
+	{ src: gallery8, alt: "A young member training on the heavy bag at First Rule Boxing Club", category: "youth-family" },
+	{ src: gallery12, alt: "Youth members training with dumbbells at First Rule Boxing Club", category: "youth-family" },
+	{ src: gallery14, alt: "A coach working one-on-one with a young member at First Rule Boxing Club", category: "youth-family" },
+	{ src: gallery19, alt: "A coach high-fiving a young member during youth boxing class at First Rule Boxing Club", category: "youth-family" },
+	{ src: gallery20, alt: "Young members on the agility ladder during youth boxing class at First Rule Boxing Club", category: "youth-family" },
+	{ src: gallery21, alt: "Young members training on the heavy bags at First Rule Boxing Club", category: "youth-family" },
+	{ src: gallery22, alt: "A coach training young members of all ages at First Rule Boxing Club", category: "youth-family" },
 ];
 ---
 
@@ -90,32 +80,30 @@ const galleries: GalleryCategory[] = [
 			<div class="cs-button-group">
 				<button class="cs-button cs-active" data-filter="all">All</button>
 				{
-					galleries.map((g) => (
-						<button class="cs-button" data-filter={g.key}>
-							{g.label}
+					categories.map((c) => (
+						<button class="cs-button" data-filter={c.key}>
+							{c.label}
 						</button>
 					))
 				}
 			</div>
 		</div>
 		<div class="cs-wrapper">
-			{
-				galleries.map((g, i) => (
-					<div class:list={["cs-gallery", { "cs-hidden": i !== 0 }]} data-category={g.key}>
-						{g.images.map((img) => (
-							<Picture
-								src={img.src}
-								alt={img.alt}
-								widths={[305, 610]}
-								sizes="(min-width: 48rem) 305px, 50vw"
-								formats={["avif", "webp"]}
-								pictureAttributes={{ class: "cs-image" }}
-								loading="lazy"
-							/>
-						))}
-					</div>
-				))
-			}
+			<div class="cs-gallery">
+				{
+					images.map((img) => (
+						<Picture
+							src={img.src}
+							alt={img.alt}
+							widths={[305, 610]}
+							sizes="(min-width: 48rem) 305px, 50vw"
+							formats={["avif", "webp"]}
+							pictureAttributes={{ class: "cs-image", "data-category": img.category }}
+							loading="lazy"
+						/>
+					))
+				}
+			</div>
 		</div>
 		<a href={BUSINESS.bookingUrl} target="_blank" rel="noopener" class="cs-button-solid">Get Started</a>
 	</div>
@@ -124,15 +112,15 @@ const galleries: GalleryCategory[] = [
 <script>
 	class CS_GalleryFilter {
 		private filtersSelector = ".cs-button";
-		private galleriesSelector = ".cs-gallery";
+		private imagesSelector = ".cs-image";
 		private activeClass = "cs-active";
 		private hiddenClass = "cs-hidden";
 
-		private $galleries: NodeListOf<HTMLElement>;
+		private $images: NodeListOf<HTMLElement>;
 		private $activeFilter?: HTMLElement;
 
 		constructor() {
-			this.$galleries = document.querySelectorAll(this.galleriesSelector);
+			this.$images = document.querySelectorAll(this.imagesSelector);
 			const $filters = document.querySelectorAll<HTMLElement>(this.filtersSelector);
 
 			if (!$filters.length) return;
@@ -156,9 +144,9 @@ const galleries: GalleryCategory[] = [
 
 		private filter(filter: string) {
 			const showAll = filter === "all";
-			for (const $gallery of this.$galleries) {
-				const show = showAll || $gallery.dataset.category === filter;
-				$gallery.classList.toggle(this.hiddenClass, !show);
+			for (const $image of this.$images) {
+				const show = showAll || $image.dataset.category === filter;
+				$image.classList.toggle(this.hiddenClass, !show);
 			}
 		}
 	}
@@ -268,38 +256,16 @@ const galleries: GalleryCategory[] = [
 				width: 100%;
 				padding: 0;
 				margin: 0;
-				margin-bottom: clamp(3rem, 3vw, 4rem);
 				opacity: 1;
 				visibility: visible;
 				position: relative;
 				display: flex;
 				justify-content: center;
-				align-items: center;
+				align-items: flex-start;
+				align-content: flex-start;
 				flex-wrap: wrap;
 				left: 0;
 				gap: clamp(1rem, 1vw, 1.25rem);
-				transition:
-					transform 0.7s,
-					opacity 0.3s,
-					visibility 0.5s,
-					top 0.3s,
-					left 0.3s;
-				transform-origin: left top;
-
-				&.cs-hidden {
-					position: absolute;
-					visibility: hidden;
-					pointer-events: none;
-					opacity: 0;
-					bottom: 0;
-					left: 0;
-					transform: scaleY(0) scaleX(0);
-
-					.cs-image {
-						transform: translateY(2.1875rem);
-						opacity: 0;
-					}
-				}
 			}
 
 			.cs-image {
@@ -309,20 +275,12 @@ const galleries: GalleryCategory[] = [
 				overflow: hidden;
 				display: block;
 				position: relative;
-				transform: translateY(0rem);
 				opacity: 1;
-				transition:
-					opacity 0.6s,
-					transform 0.6s;
+				transition: opacity 0.3s;
 
-				&:nth-of-type(1) { transition-delay: 0.10s; }
-				&:nth-of-type(2) { transition-delay: 0.20s; }
-				&:nth-of-type(3) { transition-delay: 0.30s; }
-				&:nth-of-type(4) { transition-delay: 0.40s; }
-				&:nth-of-type(5) { transition-delay: 0.50s; }
-				&:nth-of-type(6) { transition-delay: 0.60s; }
-				&:nth-of-type(7) { transition-delay: 0.70s; }
-				&:nth-of-type(8) { transition-delay: 0.80s; }
+				&.cs-hidden {
+					display: none;
+				}
 
 				img {
 					position: absolute;
